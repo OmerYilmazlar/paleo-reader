@@ -22,17 +22,17 @@ function showSelection() {
   if (!el("source").hidden) el("source").href = item.source;
 }
 
-el("lookup").addEventListener("submit", async event => {
-  event.preventDefault();
+async function loadStudy() {
+  const snapshot = document.body.dataset.snapshot;
   const controls = document.querySelectorAll("#lookup button, [data-example]");
   controls.forEach(button => button.disabled = true);
   el("result").hidden = true;
   el("empty").hidden = true;
   el("indicator").textContent = "Retrieving…";
-  el("notice").textContent = "Retrieving the study and converting its NOAA files…";
+  el("notice").textContent = snapshot ? "Loading Sanbao Cave measurements…" : "Retrieving the study and converting its NOAA files…";
   try {
-    const params = new URLSearchParams({study: el("study").value, view: "workspace"});
-    const response = await fetch("/api/studies?" + params);
+    const url = snapshot || "/api/studies?" + new URLSearchParams({study: el("study").value, view: "workspace"});
+    const response = await fetch(url);
     if (!response.headers.get("content-type")?.includes("application/json")) throw Error("The server could not finish this request. Please retry.");
     const payload = await response.json();
     if (!response.ok) throw Error(payload.error || "The study could not be retrieved.");
@@ -41,7 +41,8 @@ el("lookup").addEventListener("submit", async event => {
     const info = JSON.parse(studyText);
     activeId = info.id;
     el("title").textContent = info.name;
-    el("api").href = "/api/studies/" + activeId;
+    el("api").href = snapshot ? info.source : "/api/studies/" + activeId;
+    if (snapshot) el("api").textContent = "NOAA study ↗";
     el("dataset").replaceChildren(new Option("All datasets", "-1"));
     entries.forEach((entry, index) => {
       const filename = (entry.source || "").split("/").pop();
@@ -57,11 +58,19 @@ el("lookup").addEventListener("submit", async event => {
   } catch (error) {
     el("notice").textContent = error instanceof TypeError ? "Unable to reach Paleo Reader. Check your connection and retry." : error.message;
     el("indicator").textContent = "Retrieval failed";
-    el("empty").hidden = false;
+    el("empty").hidden = Boolean(snapshot);
   } finally {
     controls.forEach(button => button.disabled = false);
   }
-});
+}
+if (document.body.dataset.snapshot) {
+  loadStudy();
+} else {
+  el("lookup").addEventListener("submit", event => {
+    event.preventDefault();
+    loadStudy();
+  });
+}
 el("dataset").addEventListener("change", showSelection);
 document.querySelectorAll("[data-example]").forEach(button => button.onclick = () => {
   el("study").value = button.dataset.example;

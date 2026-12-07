@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Paleo Reader · NOAA measurement converter</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script defer src="/static/app.js"></script>
+  <link rel="stylesheet" href="./static/style.css">
+  <script defer src="./static/app.js"></script>
 </head>
-<body>
-<header><div class="wrap bar"><a href="/" class="brand"><span class="mark" aria-hidden="true">≋</span>Paleo Reader</a><a href="#guide">Quick guide ↗</a></div></header>
+<body{% if demo %} data-snapshot="./sanbao.json"{% endif %}>
+<header><div class="wrap bar"><a href="./" class="brand"><span class="mark" aria-hidden="true">≋</span>Paleo Reader</a><a href="#guide">Quick guide ↗</a></div></header>
 <main class="wrap">
   <section class="intro">
     <div><p class="eyebrow">PALEOCLIMATE DATA EXPLORER</p><h1>From archive to JSON<span>.</span></h1>
-    <p class="lede">Retrieve the original measurements from a NOAA paleoclimate study and export them as JSON.</p></div>
+    <p class="lede">{% if demo %}Explore a snapshot of NOAA study 10445. Preview and export oxygen-isotope measurements from six Sanbao Cave stalagmites. <a href="https://github.com/OmerYilmazlar/paleo-reader#run-locally">Run the app for other studies ↗</a>{% else %}Retrieve the original measurements from a NOAA paleoclimate study and export them as JSON.{% endif %}</p></div>
     <div class="strata" aria-hidden="true"></div>
   </section>
-  <section class="panel lookup">
+  {% if not demo %}<section class="panel lookup">
     <form id="lookup"><label for="study">NOAA study ID or URL</label><div class="inputrow"><input id="study" autocomplete="off" placeholder="e.g. 10445" required><button id="retrieve">Retrieve data <span aria-hidden="true">→</span></button></div></form>
     <div class="examples">Try a study <button data-example="10445">Sanbao Cave ↗</button><button data-example="16617">Code Lake ↗</button></div>
-  </section>
+  </section>{% endif %}
   <div class="sectiontitle"><h2>Study workspace</h2><span id="indicator">Awaiting study</span></div>
   <p id="notice" role="status"></p>
   <section class="panel workspace">
@@ -30,7 +30,7 @@
       <div class="actions"><button id="download">Download JSON ↓</button><button id="copy" class="secondary">Copy JSON</button><span id="feedback" role="status"></span></div>
     </div>
   </section>
-  <details id="guide"><summary>Quick guide</summary><p>Paste a study ID or its NOAA Paleo Search link and choose Retrieve data. Select all datasets or a single file to preview, copy or download. The preview shows an excerpt of large files. Exports include the full selection.</p><p>For direct access use <code>/api/studies/10445</code>. Missing observations appear as <code>null</code>. Files that cannot be converted include an explanation and their source URL.</p></details>
+  <details id="guide"><summary>Quick guide</summary><p>{% if not demo %}Paste a study ID or its NOAA Paleo Search link and choose Retrieve data. {% endif %}Select all datasets or a single file to preview, copy or download. The preview shows an excerpt of large files. Exports include the full selection.</p><p>{% if not demo %}For direct access use <code>/api/studies/10445</code>. {% endif %}Missing observations appear as <code>null</code>.</p></details>
 </main>
 <footer class="wrap"><span>Paleo Reader</span><a href="https://www.ncei.noaa.gov/access/paleo-search/">NOAA Paleoclimatology archive ↗</a></footer>
 </body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paleo Reader · NOAA measurement converter</title>
+  <link rel="stylesheet" href="./static/style.css">
+  <script defer src="./static/app.js"></script>
+</head>
+<body data-snapshot="./sanbao.json">
+<header><div class="wrap bar"><a href="./" class="brand"><span class="mark" aria-hidden="true">≋</span>Paleo Reader</a><a href="#guide">Quick guide ↗</a></div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><p class="eyebrow">PALEOCLIMATE DATA EXPLORER</p><h1>From archive to JSON<span>.</span></h1>
+    <p class="lede">Explore a snapshot of NOAA study 10445. Preview and export oxygen-isotope measurements from six Sanbao Cave stalagmites. <a href="https://github.com/OmerYilmazlar/paleo-reader#run-locally">Run the app for other studies ↗</a></p></div>
+    <div class="strata" aria-hidden="true"></div>
+  </section>
+  
+  <div class="sectiontitle"><h2>Study workspace</h2><span id="indicator">Awaiting study</span></div>
+  <p id="notice" role="status"></p>
+  <section class="panel workspace">
+    <div id="empty"><div class="braces" aria-hidden="true">{ }</div><h3>Your measurements will appear here</h3><p>Enter a study above or open an example to explore its datasets.</p></div>
+    <div id="result" hidden>
+      <div class="resulthead"><h3 id="title"></h3><a id="api">Open study API ↗</a></div>
+      <label for="dataset">Preview and export</label><select id="dataset"></select>
+      <p id="details"></p><a id="source" hidden>Original NOAA file ↗</a>
+      <pre id="preview" tabindex="0"></pre>
+      <div class="actions"><button id="download">Download JSON ↓</button><button id="copy" class="secondary">Copy JSON</button><span id="feedback" role="status"></span></div>
+    </div>
+  </section>
+  <details id="guide"><summary>Quick guide</summary><p>Select all datasets or a single file to preview, copy or download. The preview shows an excerpt of large files. Exports include the full selection.</p><p>Missing observations appear as <code>null</code>.</p></details>
+</main>
+<footer class="wrap"><span>Paleo Reader</span><a href="https://www.ncei.noaa.gov/access/paleo-search/">NOAA Paleoclimatology archive ↗</a></footer>
+</body></html>

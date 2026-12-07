@@ -1,5 +1,7 @@
 # Paleo Reader
 
+[Try the Sanbao Cave demo on GitHub Pages](https://omeryilmazlar.github.io/paleo-reader/). It opens a snapshot of all six datasets and supports preview, copy and download. The Python application below provides live lookup for arbitrary study IDs and the REST API.
+
 Turn a NOAA Paleoclimatology study ID into downloadable JSON measurements. Paste a study ID or landing-page URL into the web interface, or call the same converter through its HTTP API. Python runs the converter and serves the interface. A browser, a connection to NOAA and Python 3.10+ are sufficient. No NOAA account, API key, database or JavaScript build step is required.
 
 ## Run locally
@@ -93,6 +95,8 @@ On macOS or Linux run `NOAA_LIVE=1 .venv/bin/python -m unittest tests.test_live 
 The optional browser test exercises preview, clipboard and downloads for all seven selections, invalid input and mobile-width overflow. Start the server first. Install Playwright in the test environment with `python -m pip install playwright`, then `python -m playwright install chromium`. Set `NOAA_BROWSER=1` and run `python -m unittest tests.test_browser -v`. Set `BROWSER_CHANNEL=msedge` to use installed Microsoft Edge or `PALEO_URL` to test a different local address. Browser automation is optional for running the application.
 
 ## Deploy
+
+For the static demonstration, run `python build_demo.py` with the requirements installed and NOAA accessible. Commit the generated `docs/` directory and configure GitHub Pages to publish from `main`, folder `/docs`. The demo needs no server or keys at runtime.
 
 Install the requirements on a Python host with outbound HTTPS access to NOAA. Set its working directory to this project and configure the service start command as `.venv/bin/python app.py` on Linux or `.venv\Scripts\python.exe app.py` on Windows. The included Waitress WSGI server serves the application and its static assets. Configure the host's process manager to restart the command after exits or reboots.
 
