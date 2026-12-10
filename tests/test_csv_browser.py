@@ -32,7 +32,9 @@ class CsvBrowserTests(unittest.TestCase):
             page.locator("#result").wait_for(timeout=90000)
             self.assertEqual(page.locator(".measurements").count(), 6)
             page.locator(".measurements summary").first.click()
-            self.assertEqual(page.locator(".measurements").first.locator("tbody tr").count(), 25)
+            first_rows = page.locator(".measurements").first.locator("tbody tr")
+            first_rows.first.wait_for()
+            self.assertEqual(first_rows.count(), 25)
             total = 0
             for i in range(6):
                 page.locator("#dataset").select_option(str(i))
