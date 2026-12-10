@@ -26,6 +26,8 @@ Open [Paleo Reader on localhost](http://127.0.0.1:8765/). Choose **Sanbao Cave**
 
 ## Direct API access
 
+Expand any dataset in the workspace to browse its measurement table, 25 rows at a time. **Download CSV** saves every measurement row from that dataset with its original columns. Each file keeps its own schema. Blank cells represent missing observations, and chronology tables remain available in the JSON export. Your browser's download settings determine the destination folder.
+
 | Request | Response |
 | --- | --- |
 | [GET /api/studies/10445](http://127.0.0.1:8765/api/studies/10445) | Study details and all linked dataset results |

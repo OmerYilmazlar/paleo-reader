@@ -339,3 +339,9 @@ footer {
 
 }
 
+.measurements {border-bottom: 1px solid var(--line); padding-bottom: 12px; overflow-wrap: anywhere;}
+.table-scroll {max-width: 100%; overflow-x: auto; margin: 12px 0;}
+.table-scroll table {border-collapse: collapse; font-variant-numeric: tabular-nums;}
+.table-scroll th, .table-scroll td {text-align: left; padding: 6px 12px; border: 1px solid var(--line); white-space: pre;}
+.table-scroll th {background: #edf3eb;}
+.measurements .actions {justify-content: flex-start;}

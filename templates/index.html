@@ -11,7 +11,7 @@
 <main class="wrap">
   <section class="intro">
     <div><p class="eyebrow">PALEOCLIMATE DATA EXPLORER</p><h1>From archive to JSON<span>.</span></h1>
-    <p class="lede">{% if demo %}Explore a snapshot of NOAA study 10445. Preview and export oxygen-isotope measurements from six Sanbao Cave stalagmites. <a href="https://github.com/OmerYilmazlar/paleo-reader#run-locally">Run the app for other studies ↗</a>{% else %}Retrieve the original measurements from a NOAA paleoclimate study and export them as JSON.{% endif %}</p></div>
+    <p class="lede">{% if demo %}Explore a snapshot of NOAA study 10445. Preview and export oxygen-isotope measurements from six Sanbao Cave stalagmites. <a href="https://github.com/OmerYilmazlar/paleo-reader#run-locally">Run the app for other studies ↗</a>{% else %}Explore the original measurements from a NOAA paleoclimate study and export them as CSV or JSON.{% endif %}</p></div>
     <div class="strata" aria-hidden="true"></div>
   </section>
   {% if not demo %}<section class="panel lookup">
@@ -26,7 +26,8 @@
       <div class="resulthead"><h3 id="title"></h3><a id="api">Open study API ↗</a></div>
       <label for="dataset">Preview and export</label><select id="dataset"></select>
       <p id="details"></p><a id="source" hidden>Original NOAA file ↗</a>
-      <pre id="preview" tabindex="0"></pre>
+      <div id="tables"></div>
+      <details><summary>JSON preview</summary><pre id="preview" tabindex="0"></pre></details>
       <div class="actions"><button id="download">Download JSON ↓</button><button id="copy" class="secondary">Copy JSON</button><span id="feedback" role="status"></span></div>
     </div>
   </section>

@@ -45,7 +45,12 @@ def studies(identifier=None, key=None):
         entries = []
         for item in files:
             data = convert(item, budget)
+            columns = data.get("columns", [])
+            # Ship display cells as strings to preserve Decimal precision in browsers.
+            cells = [["" if row[col] is None else str(row[col]) for col in columns]
+                     for row in data.get("rows", [])]
             entries.append(dict(name=data["name"], source=data["source"], status=data["status"],
+                                columns=columns, cells=cells,
                                 rowCount=data.get("rowCount", 0), error=data.get("error"), text=encoded(data)))
         return reply(dict(study=encoded(info), entries=entries))
     return reply(dict(study=info, datasets=[convert(item, budget) for item in files]))
